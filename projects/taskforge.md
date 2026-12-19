@@ -47,8 +47,9 @@ including a separately tested state-machine utility that is not the runtime tran
 The implemented claim is enforced by the SQL guards.
 
 This is a local development platform without production authentication. No production throughput,
-availability or deployment claim follows from its automated tests. The Java 25 migration is separate
-pending work; the implementation reviewed here is public commit `c412d14`.
+availability or deployment claim follows from its automated tests. The code links above point to
+commit `c412d14`. Since then the project has moved to Spring Boot 4.1.4 on Java 21; the claim, outbox
+and recovery code is unchanged.
 
 ## Run it
 
