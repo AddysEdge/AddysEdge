@@ -28,7 +28,8 @@ The transaction boundary is visible in [JobCreator](https://github.com/AddysEdge
 
 Before running a handler, a worker attempts a SQL update conditional on the job's current state.
 Duplicate delivery can reach several workers, but only the successful claimant proceeds.
-Leases and recovery scans handle abandoned work. See
+Leases and recovery scans handle work abandoned while it was running. Jobs that were still waiting in a crashed
+worker's memory hold no lease, so a second scan announces any job that has been queued for too long again. See
 [the SQL guards](https://github.com/AddysEdge/Task_forge/blob/c412d148994ecdfd1e7603afad0597b0ffbce918/src/main/java/com/taskforge/repository/JobRepository.java)
 and [lifecycle service](https://github.com/AddysEdge/Task_forge/blob/c412d148994ecdfd1e7603afad0597b0ffbce918/src/main/java/com/taskforge/service/JobLifecycleService.java).
 
@@ -42,14 +43,13 @@ worker crashes, so a real handler still needs its own idempotency strategy.
 ## Evidence and limits
 
 The repository's CI runs unit tests, Testcontainers integration tests and a Docker build.
-The [handoff](https://github.com/AddysEdge/Task_forge/blob/main/HANDOFF.md) records remaining gaps,
-including a separately tested state-machine utility that is not the runtime transition authority.
-The implemented claim is enforced by the SQL guards.
+The lifecycle is enforced by the SQL guards, and a test fails the build if they drift from the documented
+transition table. The [handoff](https://github.com/AddysEdge/Task_forge/blob/main/HANDOFF.md) records remaining gaps.
 
 This is a local development platform without production authentication. No production throughput,
 availability or deployment claim follows from its automated tests. The code links above point to
-commit `c412d14`. Since then the project has moved to Spring Boot 4.1.4 on Java 21; the claim, outbox
-and recovery code is unchanged.
+commit `c412d14`. Since then the project has moved to Spring Boot 4.1.4 on Java 21, and recovery has been
+extended; the claim and outbox code is unchanged.
 
 ## Run it
 
