@@ -44,7 +44,7 @@ worker crashes, so a real handler still needs its own idempotency strategy.
 
 The repository's CI runs unit tests, Testcontainers integration tests and a Docker build.
 The lifecycle is enforced by the SQL guards, and a test fails the build if they drift from the documented
-transition table. The [handoff](https://github.com/AddysEdge/Task_forge/blob/main/HANDOFF.md) records remaining gaps.
+transition table. The [status page](https://github.com/AddysEdge/Task_forge/blob/main/docs/STATUS.md) records remaining gaps.
 
 This is a local development platform without production authentication. No production throughput,
 availability or deployment claim follows from its automated tests. The code links above point to
