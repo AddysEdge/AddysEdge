@@ -11,10 +11,10 @@ I'm also an undergraduate research assistant working on multithreaded performanc
 
 | Project | Problem and implementation | Stack |
 |---|---|---|
-| [**TaskForge**](https://github.com/AddysEdge/Task_forge) | Distributed job execution with a transactional outbox, atomic claims, worker leases, retries and crash recovery. 113 unit and 47 Testcontainers integration tests run in [CI](https://github.com/AddysEdge/Task_forge/actions/workflows/ci.yml) against real PostgreSQL, Kafka and Redis. | Java 21, Spring Boot 4, PostgreSQL, Kafka, Redis, Docker |
+| [**Doc-QA Assistant**](https://github.com/AddysEdge/doc-qa-assistant) | Answers PostgreSQL questions from the official docs, checks every citation on the server and refuses when a check fails. On 60 answerable development questions, vector-only search raised Recall@8 from 80.9% (hybrid) to 94.9%. Over 1,000 tests run in [CI](https://github.com/AddysEdge/doc-qa-assistant/actions/workflows/ci.yml), and it was [deployed once on AWS EC2](https://github.com/AddysEdge/doc-qa-assistant/blob/main/docs/DEPLOYMENT.md). | TypeScript, Next.js, PostgreSQL, pgvector, Docker, AWS EC2 |
+| [**TaskForge**](https://github.com/AddysEdge/Task_forge) | Distributed job execution with a transactional outbox, atomic claims, worker leases, retries and crash recovery. 119 unit and 48 Testcontainers integration tests run in [CI](https://github.com/AddysEdge/Task_forge/actions/workflows/ci.yml) against real PostgreSQL, Kafka and Redis. | Java 21, Spring Boot 4, PostgreSQL, Kafka, Redis, Docker |
 | [**DeployGuard**](https://github.com/AddysEdge/deployguard) | Replays one API workload against baseline and candidate releases, then blocks behavioral or repeated p95 latency regressions. Matches all 14 seeded release scenarios in [CI](https://github.com/AddysEdge/deployguard/actions/workflows/ci.yml) and ships [checksummed binaries](https://github.com/AddysEdge/deployguard/releases/latest) for Linux, macOS and Windows. | Go, HTTP, GitHub Actions |
 | [**AI Face Authentication**](https://github.com/AddysEdge/ai-face-auth) | Offline CPU face-authentication research prototype: frame-quality checks, blink liveness and encrypted templates. A network audit found the bundled MediaPipe runtime sending usage telemetry, so it was replaced. [Tests](https://github.com/AddysEdge/ai-face-auth/actions/workflows/ci.yml) and [security analysis](https://github.com/AddysEdge/ai-face-auth/actions/workflows/codeql.yml). | Python, OpenCV, ONNX Runtime, LiteRT |
-| [**InterfaceLab**](https://github.com/AddysEdge/interface-lab) | A modified version of [Atomox](https://github.com/cosmoart/Atomox) by cosmoart (Apache-2.0), a UI component-sharing app. My changes: stricter preview sandboxing, removed tracking and ads, CI and setup docs. Development prototype: no database schema or RLS policies yet. | Next.js, React, Clerk, Supabase |
 
 ### Engineering case studies
 
@@ -42,7 +42,7 @@ Each repository documents its setup, current scope and engineering trade-offs.
 
 ### Tools I use
 
-Java · Go · Python · JavaScript · SQL · C++ · Spring Boot · PostgreSQL · Kafka · Redis · Docker · React · Next.js · GitHub Actions
+Java · Go · Python · TypeScript · JavaScript · SQL · C++ · Spring Boot · React · Next.js · PostgreSQL · Kafka · Redis · Docker · AWS (EC2) · GitHub Actions
 
 ### Contact
 
