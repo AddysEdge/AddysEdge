@@ -18,6 +18,7 @@ I'm also an undergraduate research assistant working on multithreaded performanc
 
 ### Engineering case studies
 
+- [Doc-QA Assistant: refusing an answer that can't be traced to a source](projects/docqa.md)
 - [TaskForge: recovering work after a process crash](projects/taskforge.md)
 - [DeployGuard: making an API regression block a release](projects/deployguard.md)
 - [AI Face Authentication: checking privacy boundaries in a local prototype](projects/faceauth.md)
